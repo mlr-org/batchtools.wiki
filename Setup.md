@@ -1,0 +1,51 @@
+# Cluster Functions
+
+The communication with the batch system is managed via the cluster functions.
+They are constructed with [makeClusterFunctions](https://mllg.github.io/batchtools/makeClusterFunctions.html) where you must at least provide a function which submits a job to your system.
+The cluster function implementation is stored in your registry and defaults to interactive cluster functions:
+```{r}
+reg = makeRegistry(file.dir = NA)
+print(reg$cluster.functions)
+```
+
+Besides a function to submit jobs, you may provide functions to list queued/running jobs and to kill jobs, all can be passed to the constructor [makeClusterFunctions](https://mllg.github.io/batchtools/makeClusterFunctions.html).
+
+Usually you do not have to start from scratch but can just use one of the cluster function implementations which ship with the package:
+
+* DockerSwarm: [docs](https://mllg.github.io/batchtools/makeClusterFunctionsDocker.html), [implementation](https://github.com/mllg/batchtools/blob/master/R/clusterFunctionsDocker.R)
+* Load Sharing Facility (LSF): [docs](https://mllg.github.io/batchtools/makeClusterFunctionsLSF.html), [implementation](https://github.com/mllg/batchtools/blob/master/R/clusterFunctionsLSF.R)
+* OpenLava: [docs](https://mllg.github.io/batchtools/makeClusterFunctionsOpenLava.html), [implementation](https://github.com/mllg/batchtools/blob/master/R/clusterFunctionsOpenLava.R)
+* Makeshift SSH cluster: [docs](https://mllg.github.io/batchtools/makeClusterFunctionsSSH.html), [implementation](https://github.com/mllg/batchtools/blob/master/R/clusterFunctionsSSH.R)
+* Sun Grid Engine (SGE): [docs](https://mllg.github.io/batchtools/makeClusterFunctionsSGE.html), [implementation](https://github.com/mllg/batchtools/blob/master/R/clusterFunctionsSGE.R)
+* Slurm: [docs](https://mllg.github.io/batchtools/makeClusterFunctionsSlurm.html), [implementation](https://github.com/mllg/batchtools/blob/master/R/clusterFunctionsSlurm.R), [example template](https://github.com/mllg/batchtools/blob/master/inst/templates/slurm_dortmund.tmpl)
+* Torque/OpenPBS: [docs](https://mllg.github.io/batchtools/makeClusterFunctionsTorque.html), [implementation](https://github.com/mllg/batchtools/blob/master/R/clusterFunctionsTorque.R), [example template](https://github.com/mllg/batchtools/blob/master/inst/templates/torque_lido.tmpl)
+
+For example, to use the package with the Slurm scheduler, you would call the respective constructor [makeClusterFunctionsSlurm()](https://mllg.github.io/batchtools/makeClusterFunctionsSlurm.html) with the path to the template file.
+Most characteristics and specialties of cluster systems can be mapped to such a [template file](https://github.com/mllg/batchtools/blob/master/inst/templates/slurm_dortmund.tmpl) which is parsed by the [brew package](https://cran.r-project.org/package=brew).
+All variables defined in a [JobCollection](https://mllg.github.io/batchtools/JobCollection.html) can be used inside the template.
+```{r, message = FALSE}
+batchMap(identity, 1:2)
+jc = makeJobCollection(1:2)
+print(ls.str(jc))
+```
+If you need to pass extra variables, you can pass them via the argument `resources` to [submitJobs](https://mllg.github.io/batchtools/submitJobs.html).
+And if the flexibility which comes with templating is not sufficient for your system, you can still construct a custom cluster function implementation yourself using the provided [constructor](https://mllg.github.io/batchtools/makeClusterFunctions.html).
+
+To make your cluster function selection permanent for a specific system across R sessions, you can set up a configuration file which is described in the following.
+
+
+# Configuration file
+
+The configuration file, usually located in your home directory as `~/.batchtools.conf.R`, can be used to set system specific options.
+For example, to set the cluster function implementation, you would generate a file with the following content:
+```{r,eval=FALSE}
+cluster.functions = makeClusterFunctionsInteractive()
+```
+The configuration file is parsed when you create your [Registry](https://mllg.github.io/batchtools/Registry.html).
+It is sourced inside of your registry which has the advantage that you can (a) access all of the parameters which are passed to [makeRegistry](https://mllg.github.io/batchtools/Registry.html) and (b) you can also directly change them.
+Lets say you always want your working directory be relative to your home directory and you always want to load the `checkmate` package on the nodes, you can just append these lines:
+```{r}
+work.dir = "~"
+packages = union(packages, "checkmate")
+```
+See the documentation on [Registry](https://mllg.github.io/batchtools/Registry.html) for a more complete list of supported configuration options.
