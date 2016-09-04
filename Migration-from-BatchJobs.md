@@ -49,5 +49,5 @@ The packages [BatchJobs](https://github.com/tudo-r/BatchJobs/) and [BatchExperim
 * Some resources like the number of CPUs are now optionally passed to [parallelMap](https://github.com/berndbischl/parallelMap).
   This eases nested parallelization, e.g. to use multicore parallelization on the slave by just setting a resource on the master. See [submitJobs()](https://mllg.github.io/batchtools/submitJobs.html) for an example.
 * `ClusterFunctions` are now more flexible in general as they can define hook functions which will be called at certain events.
-  `ClusterFunctionsDocker` is an example use case which implements a housekeeping routine every time the registry synchronizes via `syncRegistry()`.
+  [ClusterFunctionsDocker](https://github.com/mllg/batchtools/blob/master/R/clusterFunctionsDocker.R) is an example use case which implements a housekeeping routine. It is called every time before a job is about to get submitted to the scheduler (in the case: the Docker Swarm) via the hook `pre.submit` and every time directly after the registry synchronized jobs stored on the file system via the hook `post.sync`.
 
