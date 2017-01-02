@@ -48,7 +48,7 @@ The development of [BatchJobs](https://github.com/tudo-r/BatchJobs/) and [BatchE
 
 # Porting to batchtools
 
-The following table provides the
+The following table assists in porting to batchtools by mapping BatchJobs/BatchExperiments functions to their counterparts in batchtools:
 
 | BatchJobs                | batchtools                                        |
 | -------------            | :-------------:                                   |
