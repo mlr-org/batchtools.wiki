@@ -57,20 +57,20 @@ The table does not cover functions which are (a) used only internally in BatchJo
 | `addRegistrySourceDirs`  | -                                                                                                               |
 | `addRegistrySourceFiles` | Set `reg$source`, call [saveRegistry](https://mllg.github.io/batchtools/reference/saveRegistry)                 |
 | `batchExpandGrid`        | [batchMap](https://mllg.github.io/batchtools/reference/batchMap): `batchMap(..., args = CJ(x = 1:3, y = 1:10))` |
-| `batchMapQuick`          | [btmapply](https://mllg.github.io/batchtools/reference/btmapply)                                                |
+| `batchMapQuick`          | [btmapply](https://mllg.github.io/batchtools/reference/btlapply)                                                |
 | `batchMapResults`        | [batchMapResults](https://mllg.github.io/batchtools/reference/batchMapResults)                                  |
 | `batchReduce`            | [batchReduce](https://mllg.github.io/batchtools/reference/batchReduce)                                          |
 | `batchReduceResults`     | -                                                                                                               |
 | `batchUnexport`          | [batchExport](https://mllg.github.io/batchtools/reference/batchExport)                                          |
 | `filterResults`          | -                                                                                                               |
 | `getJobIds`              | [findJobs](https://mllg.github.io/batchtools/reference/findJobs)                                                |
-| `getJobInfo`             | [getJobStatus](https://mllg.github.io/batchtools/reference/JobTable)                                            |
-| `getJob`                 | [makeJob](https://mllg.github.io/batchtools/reference/makeJob)                                                  |
-| `getJobParamDf`          | [getJobPars](https://mllg.github.io/batchtools/reference/JobTable)                                              |
+| `getJobInfo`             | [getJobStatus](https://mllg.github.io/batchtools/reference/getJobTable)                                         |
+| `getJob`                 | [makeJob](https://mllg.github.io/batchtools/reference/JobExperiment)                                            |
+| `getJobParamDf`          | [getJobPars](https://mllg.github.io/batchtools/reference/getJobTable)                                           |
 | `loadResults`            | [reduceResultsList](https://mllg.github.io/batchtools/reference/reduceResultsList)                              |
-| `reduceResultsDataFrame` | [reduceResultsDataTable](https://mllg.github.io/batchtools/reference/reduceResultsDataTable)                    |
+| `reduceResultsDataFrame` | [reduceResultsDataTable](https://mllg.github.io/batchtools/reference/reduceResultsList)                         |
 | `reduceResultsMatrix`    | [reduceResultsList](https://mllg.github.io/batchtools/reference/reduceResultsList) + `do.call(rbind, res)`      |
-| `reduceResultsVector`    | [reduceResultsDataTable](https://mllg.github.io/batchtools/reference/reduceResultsDataTable)                    |
+| `reduceResultsVector`    | [reduceResultsDataTable](https://mllg.github.io/batchtools/reference/reduceResultsList)                         |
 | `setJobFunction`         | -                                                                                                               |
 | `setJobNames`            | -                                                                                                               |
 | `showStatus`             | [getStatus](https://mllg.github.io/batchtools/reference/getStatus)                                              |
