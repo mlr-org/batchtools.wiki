@@ -48,40 +48,30 @@ The development of [BatchJobs](https://github.com/tudo-r/BatchJobs/) and [BatchE
 
 # Porting to batchtools
 
-The following table assists in porting to batchtools by mapping BatchJobs/BatchExperiments functions to their counterparts in batchtools:
+The following table assists in porting to batchtools by mapping BatchJobs/BatchExperiments functions to their counterparts in batchtools.
+The table does not cover functions which are (a) used only internally in BatchJobs and (b) functions which have not been renamed.
 
 | BatchJobs                | batchtools                                        |
 | -------------            | :-------------:                                   |
-| `makeRegistry`           | `makeRegistry`                                    |
-| `batchMap`               | `batchMap`                                        |
-| `submitJobs`             | `submitJobs`                                      |
-| `loadRegistry`           | `loadRegistry`                                    |
-| `waitForJobs`            | `waitForJobs`                                     |
-| `resetJobs`              | `resetJobs`                                       |
-| `killJobs`               | `killJobs`                                        |
-| `reduceResultsDataFrame` | `reduceResultsDataTable`                          |
-| `reduceResultsList`      | `reduceResultsList`                               |
-| `reduceResultsVector`    | Use `reduceResultsDataTable`                      |
-| `reduceResultsMatrix`    | Use `reduceResultsList` and `do.call(rbind, res)` |
-| `loadResult`             | `loadResult`                                      |
-| `loadResults`            | Use `reduceResultsList`                           |
-| `showLog`                | `showLog`                                         |
-| `find*`                  | `find*`                                           |
-| `batchExpandGrid`        | Use `batchMap(..., args = CJ(x = 1:3, y = 1:10))` |
-| `addRegistryPackages`    | Set `reg$packages`, call `saveRegistry`           |
-| `addRegistrySourceDirs`  | -                                                 |
-| `addRegistrySourceFiles` | Set `reg$source`, call `saveRegistry`             |
-| `batchMapQuick`          | `btmapply`                                        |
-| `batchMapResults`        | `batchMapResults`                                 |
-| `batchReduce`            | -                                                 |
-| `batchReduceResults`     | -                                                 |
-| `batchExport`            | `batchExport()`                                   |
-| `batchUnexport`          | Use `batchExport()`                               |
-| `filterResults`          | -                                                 |
-| `getErrorMessages`       | `getErrorMessages`                                |
-| `setJobFunction`         | -                                                 |
-| `setJobNames`            | -                                                 |
-| `showStatus`             | `getStatus`                                       |
-| `testJob`                | `testJob`                                         |
-| `sweepRegistry`          | `sweepRegistry`                                   |
+| `addRegistryPackages`    | Set `reg$packages`, call [saveRegistry](https://mllg.github.io/batchtools/reference/saveRegistry)               |
+| `addRegistrySourceDirs`  | -                                                                                                               |
+| `addRegistrySourceFiles` | Set `reg$source`, call [saveRegistry](https://mllg.github.io/batchtools/reference/saveRegistry)                 |
+| `batchExpandGrid`        | [batchMap](https://mllg.github.io/batchtools/reference/batchMap): `batchMap(..., args = CJ(x = 1:3, y = 1:10))` |
+| `batchMapQuick`          | [btmapply](https://mllg.github.io/batchtools/reference/btmapply)                                                |
+| `batchMapResults`        | [batchMapResults](https://mllg.github.io/batchtools/reference/batchMapResults)                                  |
+| `batchReduce`            | [batchReduce](https://mllg.github.io/batchtools/reference/batchReduce)                                          |
+| `batchReduceResults`     | -                                                                                                               |
+| `batchUnexport`          | [batchExport](https://mllg.github.io/batchtools/reference/batchExport)                                          |
+| `filterResults`          | -                                                                                                               |
+| `getJobIds`              | [findJobs](https://mllg.github.io/batchtools/reference/findJobs)                                                |
+| `getJobInfo`             | [getJobStatus](https://mllg.github.io/batchtools/reference/JobTable)                                            |
+| `getJob`                 | [makeJob](https://mllg.github.io/batchtools/reference/makeJob)                                                  |
+| `getJobParamDf`          | [getJobPars](https://mllg.github.io/batchtools/reference/JobTable)                                              |
+| `loadResults`            | [reduceResultsList](https://mllg.github.io/batchtools/reference/reduceResultsList)                              |
+| `reduceResultsDataFrame` | [reduceResultsDataTable](https://mllg.github.io/batchtools/reference/reduceResultsDataTable)                    |
+| `reduceResultsMatrix`    | [reduceResultsList](https://mllg.github.io/batchtools/reference/reduceResultsList) + `do.call(rbind, res)`      |
+| `reduceResultsVector`    | [reduceResultsDataTable](https://mllg.github.io/batchtools/reference/reduceResultsDataTable)                    |
+| `setJobFunction`         | -                                                                                                               |
+| `setJobNames`            | -                                                                                                               |
+| `showStatus`             | [getStatus](https://mllg.github.io/batchtools/reference/getStatus)                                              |
 
